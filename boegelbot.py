@@ -533,20 +533,17 @@ def process_notifications(notifications, github, github_user, github_account, re
                     print("Comment includes '%s', so processing it..." % host_regex.pattern)
 
                     maintainers = ['akesandgren', 'bartoldeman', 'bedroge', 'boegel', 'branfosj', 'casparvl', 'Crivella',
-                                   'jfgrimm', 'lexming', 'Micket', 'migueldiascosta', 'ocaisa', 'SebastianAchilles',
+                                   'jfgrimm', 'laraPPr', 'lexming', 'Micket', 'migueldiascosta', 'ocaisa', 'SebastianAchilles',
                                    'smoors', 'verdurin', 'WilleBell']
-                    contributors = ['robert-mijakovic', 'deniskristak', 'ItIsI-Orient', 'PetrKralCZ', 'sassy-crick',
-                                    'laraPPr', 'pavelToman', 'Louwrensth', 'Thyre']
+                    contributors = ['sassy-crick', 'pavelToman', 'Louwrensth', 'Thyre']
                     allowed_accounts = maintainers + contributors
 
                     please_regex = re.compile(r'[Pp]lease test', re.M)
 
                     if comment_by not in allowed_accounts:
 
-                        allowed_accounts_str = ' or '.join('@%s' % x for x in allowed_accounts)
-
                         reply_msg = "@%s: I noticed your comment, " % comment_by
-                        reply_msg += "but I only dance when %s tells me (for now), I'm sorry..." %  allowed_accounts_str
+                        reply_msg += "but I only dance when selected people tell me, I'm sorry..."
 
                     elif "PLEASE " in msg:
                         reply_msg = "Don't scream, it's rude and I don't like people who do..."
